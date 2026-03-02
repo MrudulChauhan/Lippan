@@ -1,0 +1,2787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>LIPPAN — Master Mirror Makers, Gujarat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FAF8F4;
+    --gold: #B8935A;
+    --gold-light: #D4AF7A;
+    --gold-pale: #EDD9B0;
+    --charcoal: #1C1A17;
+    --charcoal-mid: #3D3930;
+    --stone: #8C8070;
+    --stone-light: #C4B8A8;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Jost', sans-serif;
+    --nav-h: 64px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--charcoal);
+    color: var(--cream);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 10000;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s ease, height 0.3s ease, background 0.3s ease;
+    mix-blend-mode: normal;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(184,147,90,0.5);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+  }
+  body:has(a:hover) .cursor, body:has(button:hover) .cursor { width: 6px; height: 6px; }
+  body:has(a:hover) .cursor-ring, body:has(button:hover) .cursor-ring { width: 56px; height: 56px; opacity: 0.4; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--charcoal); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px;
+    transition: background 0.5s ease, backdrop-filter 0.5s ease;
+  }
+  nav.scrolled {
+    background: rgba(28,26,23,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(184,147,90,0.15);
+  }
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    color: var(--cream);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex; gap: 36px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--stone-light);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-actions {
+    display: flex; align-items: center; gap: 20px;
+  }
+  .nav-icon {
+    background: none; border: none;
+    color: var(--stone-light);
+    cursor: none;
+    font-size: 18px;
+    transition: color 0.3s;
+    display: flex; align-items: center;
+  }
+  .nav-icon:hover { color: var(--gold); }
+  .hamburger {
+    display: none; flex-direction: column;
+    gap: 5px; cursor: none;
+    background: none; border: none; padding: 4px;
+  }
+  .hamburger span {
+    width: 24px; height: 1px;
+    background: var(--cream);
+    transition: all 0.3s;
+    display: block;
+  }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex; align-items: flex-end;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 30%, rgba(184,147,90,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(184,147,90,0.06) 0%, transparent 50%),
+      linear-gradient(180deg, #0E0D0A 0%, #1C1A17 40%, #2A2520 100%);
+  }
+  .hero-mirror-container {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    transform: translateY(-52%);
+    width: min(340px, 42vw);
+    opacity: 0;
+    animation: mirrorReveal 1.8s cubic-bezier(0.16,1,0.3,1) 0.4s forwards;
+  }
+  @keyframes mirrorReveal {
+    from { opacity: 0; transform: translateY(-48%) scale(0.92); }
+    to { opacity: 1; transform: translateY(-52%) scale(1); }
+  }
+  .hero-mirror {
+    width: 100%;
+    aspect-ratio: 3/4.5;
+    position: relative;
+  }
+  .mirror-frame-hero {
+    position: absolute; inset: 0;
+    border: 2px solid var(--gold);
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  }
+  .mirror-frame-hero::before {
+    content: '';
+    position: absolute; inset: 8px;
+    border: 1px solid rgba(184,147,90,0.4);
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  }
+  .mirror-frame-hero::after {
+    content: '';
+    position: absolute; inset: 16px;
+    background: linear-gradient(135deg,
+      rgba(184,147,90,0.15) 0%,
+      rgba(255,255,255,0.08) 30%,
+      rgba(184,147,90,0.05) 60%,
+      rgba(255,255,255,0.12) 100%
+    );
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    backdrop-filter: blur(2px);
+  }
+  .mirror-shine {
+    position: absolute; inset: 16px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    overflow: hidden;
+  }
+  .mirror-shine::after {
+    content: '';
+    position: absolute;
+    top: -100%; left: -60%;
+    width: 50%; height: 300%;
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.12) 50%, transparent 60%);
+    animation: shine 4s ease-in-out infinite;
+  }
+  @keyframes shine {
+    0%, 100% { transform: translateX(0); opacity: 0; }
+    40% { opacity: 1; }
+    60% { transform: translateX(400%); opacity: 0; }
+  }
+  .mirror-corner-ornament {
+    position: absolute;
+    width: 24px; height: 24px;
+    border-color: var(--gold);
+    border-style: solid;
+  }
+  .mirror-corner-ornament.tl { top: -2px; left: -2px; border-width: 2px 0 0 2px; }
+  .mirror-corner-ornament.tr { top: -2px; right: -2px; border-width: 2px 2px 0 0; }
+  .mirror-corner-ornament.bl { bottom: -2px; left: -2px; border-width: 0 0 2px 2px; }
+  .mirror-corner-ornament.br { bottom: -2px; right: -2px; border-width: 0 2px 2px 0; }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 32px 80px;
+    max-width: 520px;
+    opacity: 0;
+    animation: heroContent 1.2s cubic-bezier(0.16,1,0.3,1) 0.8s forwards;
+  }
+  @keyframes heroContent {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .hero-h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(52px, 8vw, 88px);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
+    color: var(--cream);
+  }
+  .hero-h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .hero-sub {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--stone-light);
+    margin-bottom: 44px;
+    max-width: 380px;
+    letter-spacing: 0.05em;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--charcoal);
+    border: none;
+    padding: 14px 36px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: none;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(197,180,160,0.35);
+    padding: 14px 36px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: none;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: border-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 32px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    opacity: 0;
+    animation: fadeIn 1s ease 2s forwards;
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+  .scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.7); transform-origin: top; }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+  .scroll-text {
+    font-size: 9px; letter-spacing: 0.35em;
+    text-transform: uppercase; color: var(--stone);
+    writing-mode: vertical-rl;
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    border-top: 1px solid rgba(184,147,90,0.2);
+    border-bottom: 1px solid rgba(184,147,90,0.2);
+    padding: 18px 0;
+    overflow: hidden;
+    background: rgba(184,147,90,0.04);
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 30s linear infinite;
+    width: max-content;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee-item {
+    display: flex; align-items: center; gap: 40px;
+    padding: 0 40px;
+    white-space: nowrap;
+  }
+  .marquee-item span {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+  .marquee-item .dot {
+    width: 4px; height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* SECTION HEADERS */
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::after {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+  }
+  .section-title em { font-style: italic; color: var(--gold-light); }
+
+  /* COLLECTIONS */
+  .collections-section {
+    padding: 100px 32px;
+    background: var(--charcoal);
+  }
+  .collections-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 60px;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .collections-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 16px;
+  }
+  .product-card {
+    position: relative;
+    cursor: none;
+    overflow: hidden;
+    background: var(--charcoal-mid);
+  }
+  .product-card.large { grid-row: 1 / 3; }
+  .product-card-inner {
+    position: relative;
+    width: 100%; height: 100%;
+  }
+  .product-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    background: var(--charcoal-mid);
+  }
+  .product-card.large .product-img { aspect-ratio: 3/4.5; height: 100%; object-fit: cover; min-height: 500px; }
+  .product-card:hover .product-img { transform: scale(1.04); }
+
+  /* Mirror shape SVG placeholders */
+  .mirror-placeholder {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2A2520 0%, #1C1A17 50%, #252118 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .mirror-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 40% 35%, rgba(184,147,90,0.1) 0%, transparent 65%);
+  }
+  .mirror-placeholder.large { aspect-ratio: 3/4.5; min-height: 500px; }
+  .mirror-placeholder.small { aspect-ratio: 3/4; }
+  .mirror-placeholder.wide { aspect-ratio: 4/3; }
+
+  .mirror-svg {
+    width: 55%;
+    max-width: 180px;
+    position: relative; z-index: 1;
+    filter: drop-shadow(0 0 30px rgba(184,147,90,0.25));
+    transition: transform 0.6s ease, filter 0.6s ease;
+  }
+  .product-card:hover .mirror-svg {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 50px rgba(184,147,90,0.4));
+  }
+
+  .product-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(28,26,23,0.9) 0%, transparent 55%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 28px 24px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .product-card:hover .product-overlay { opacity: 1; }
+  .product-info-static {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 24px;
+    background: linear-gradient(to top, rgba(28,26,23,0.85) 0%, transparent 100%);
+    transform: translateY(4px);
+    transition: transform 0.4s ease;
+  }
+  .product-card:hover .product-info-static { transform: translateY(0); }
+  .product-name {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+  .product-price {
+    font-size: 12px;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+  }
+  .product-actions {
+    display: flex; gap: 10px; margin-top: 16px;
+  }
+  .btn-card {
+    flex: 1;
+    background: var(--gold);
+    border: none;
+    color: var(--charcoal);
+    font-family: var(--font-sans);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 10px 12px;
+    cursor: none;
+    transition: background 0.3s;
+  }
+  .btn-card:hover { background: var(--gold-light); }
+  .btn-card-outline {
+    background: transparent;
+    border: 1px solid rgba(197,180,160,0.4);
+    color: var(--cream);
+    font-family: var(--font-sans);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    cursor: none;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .btn-card-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .product-badge {
+    position: absolute; top: 20px; left: 20px;
+    background: var(--gold);
+    color: var(--charcoal);
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    font-weight: 500;
+  }
+
+  /* AR SECTION */
+  .ar-section {
+    padding: 100px 0;
+    background: linear-gradient(180deg, var(--charcoal) 0%, #14120F 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .ar-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,147,90,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .ar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .ar-visual {
+    position: relative;
+  }
+  .ar-phone-frame {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    position: relative;
+    display: block;
+  }
+  .ar-phone-body {
+    background: #0A0908;
+    border: 2px solid rgba(184,147,90,0.4);
+    border-radius: 40px;
+    padding: 16px 12px;
+    position: relative;
+    box-shadow:
+      0 0 0 1px rgba(184,147,90,0.1),
+      0 40px 80px rgba(0,0,0,0.6),
+      inset 0 0 0 1px rgba(255,255,255,0.05);
+  }
+  .ar-phone-notch {
+    width: 80px; height: 8px;
+    background: #0A0908;
+    border-radius: 0 0 12px 12px;
+    margin: 0 auto 12px;
+    border: 1px solid rgba(184,147,90,0.2);
+    border-top: none;
+  }
+  .ar-phone-screen {
+    background: linear-gradient(135deg, #1A2A1A 0%, #0D1F0D 40%, #1A2A1A 100%);
+    border-radius: 28px;
+    aspect-ratio: 9/19;
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ar-room-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, #1A2F1A 0%, #0F1F0F 60%, #0A1A0A 100%);
+  }
+  .ar-room-floor {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 40%;
+    background: linear-gradient(to top, rgba(100,80,50,0.4), transparent);
+    transform: perspective(400px) rotateX(20deg);
+    transform-origin: bottom;
+  }
+  .ar-mirror-placed {
+    position: relative; z-index: 2;
+    width: 65%;
+    animation: arFloat 4s ease-in-out infinite;
+    filter: drop-shadow(0 8px 30px rgba(0,0,0,0.6));
+  }
+  @keyframes arFloat {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-8px) rotate(0.5deg); }
+  }
+  .ar-scan-line {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 45%, rgba(100,220,100,0.08) 50%, transparent 55%);
+    animation: scan 3s ease-in-out infinite;
+  }
+  @keyframes scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+  .ar-ui-elements {
+    position: absolute; inset: 0;
+    pointer-events: none;
+  }
+  .ar-corner {
+    position: absolute;
+    width: 20px; height: 20px;
+    border-color: rgba(100,220,100,0.6);
+    border-style: solid;
+  }
+  .ar-corner.tl { top: 20px; left: 20px; border-width: 2px 0 0 2px; }
+  .ar-corner.tr { top: 20px; right: 20px; border-width: 2px 2px 0 0; }
+  .ar-corner.bl { bottom: 80px; left: 20px; border-width: 0 0 2px 2px; }
+  .ar-corner.br { bottom: 80px; right: 20px; border-width: 0 2px 2px 0; }
+  .ar-bottom-bar {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 75px;
+    background: rgba(10,9,8,0.85);
+    backdrop-filter: blur(10px);
+    display: flex; align-items: center; justify-content: center; gap: 20px;
+    padding: 0 16px;
+    border-top: 1px solid rgba(184,147,90,0.2);
+  }
+  .ar-btn-capture {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: transparent;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .ar-btn-capture::after {
+    content: '';
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--gold);
+    position: absolute;
+  }
+  .ar-small-btn {
+    background: rgba(184,147,90,0.15);
+    border: 1px solid rgba(184,147,90,0.3);
+    border-radius: 20px;
+    padding: 8px 14px;
+    font-size: 9px;
+    color: var(--gold-light);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    font-family: var(--font-sans);
+  }
+  .ar-badge {
+    position: absolute;
+    top: -10px; right: -10px;
+    background: #00C851;
+    color: white;
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    padding: 5px 10px;
+    text-transform: uppercase;
+    border-radius: 20px;
+    font-family: var(--font-sans);
+    white-space: nowrap;
+  }
+  .ar-content { }
+  .ar-steps {
+    margin-top: 48px;
+    display: flex; flex-direction: column; gap: 28px;
+  }
+  .ar-step {
+    display: flex; gap: 20px; align-items: flex-start;
+  }
+  .ar-step-num {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-serif);
+    font-size: 15px;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .ar-step-title {
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    color: var(--cream);
+    margin-bottom: 6px;
+    font-weight: 400;
+  }
+  .ar-step-text {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--stone);
+  }
+
+  /* CONFIGURATOR */
+  .configurator-section {
+    padding: 100px 32px;
+    background: #14120F;
+    position: relative;
+  }
+  .config-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 60px auto 0;
+  }
+  .config-preview {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 480px;
+    background: linear-gradient(135deg, #1C1A17 0%, #0E0D0A 100%);
+    border: 1px solid rgba(184,147,90,0.15);
+  }
+  .config-preview::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 40%, rgba(184,147,90,0.08) 0%, transparent 65%);
+  }
+  .config-mirror-display {
+    position: relative; z-index: 1;
+    transition: all 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .config-label {
+    position: absolute;
+    bottom: 24px; left: 24px;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+  .config-price-display {
+    position: absolute;
+    top: 24px; right: 24px;
+    text-align: right;
+  }
+  .config-price-display .price-from {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+  .config-price-display .price-amount {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .config-controls { }
+  .config-step {
+    margin-bottom: 36px;
+  }
+  .config-step-label {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .config-step-label::after {
+    content: '';
+    flex: 1; height: 1px;
+    background: rgba(184,147,90,0.15);
+  }
+  .shape-options {
+    display: flex; gap: 12px; flex-wrap: wrap;
+  }
+  .shape-option {
+    width: 64px;
+    padding: 10px 8px;
+    background: rgba(184,147,90,0.04);
+    border: 1px solid rgba(184,147,90,0.2);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .shape-option:hover, .shape-option.active {
+    border-color: var(--gold);
+    background: rgba(184,147,90,0.1);
+  }
+  .shape-option svg { width: 32px; height: 32px; }
+  .shape-option span {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--stone-light);
+  }
+  .shape-option.active span { color: var(--gold); }
+  .finish-options {
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .finish-swatch {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    cursor: none;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .finish-swatch:hover, .finish-swatch.active {
+    border-color: var(--gold);
+    transform: scale(1.1);
+  }
+  .finish-swatch::after {
+    content: attr(data-name);
+    position: absolute;
+    bottom: -20px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--stone);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .finish-swatch:hover::after { opacity: 1; }
+  .size-slider-wrap {
+    padding-top: 8px;
+  }
+  .size-display {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .size-value {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    color: var(--cream);
+  }
+  .size-unit {
+    font-size: 11px;
+    color: var(--stone);
+    letter-spacing: 0.1em;
+  }
+  .slider {
+    -webkit-appearance: none;
+    width: 100%; height: 2px;
+    background: rgba(184,147,90,0.2);
+    outline: none;
+    cursor: none;
+  }
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    background: var(--gold);
+    border-radius: 50%;
+    cursor: none;
+    transition: transform 0.2s;
+  }
+  .slider::-webkit-slider-thumb:hover { transform: scale(1.3); }
+
+  .size-presets {
+    display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap;
+  }
+  .size-preset {
+    background: rgba(184,147,90,0.06);
+    border: 1px solid rgba(184,147,90,0.2);
+    color: var(--stone-light);
+    font-family: var(--font-sans);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    padding: 6px 14px;
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .size-preset:hover, .size-preset.active {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(184,147,90,0.1);
+  }
+
+  /* CUSTOM STUDIO */
+  .studio-section {
+    padding: 100px 0;
+    background: var(--charcoal);
+    overflow: hidden;
+  }
+  .studio-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .studio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 60px;
+    align-items: center;
+  }
+  .studio-upload-area {
+    border: 1px dashed rgba(184,147,90,0.35);
+    padding: 48px 32px;
+    text-align: center;
+    cursor: none;
+    transition: all 0.4s;
+    position: relative;
+    background: rgba(184,147,90,0.02);
+    min-height: 280px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+  }
+  .studio-upload-area:hover {
+    border-color: var(--gold);
+    background: rgba(184,147,90,0.06);
+  }
+  .studio-upload-icon {
+    width: 60px; height: 60px;
+    border: 1px solid rgba(184,147,90,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto;
+    transition: all 0.4s;
+  }
+  .studio-upload-area:hover .studio-upload-icon {
+    border-color: var(--gold);
+    background: rgba(184,147,90,0.1);
+  }
+  .studio-upload-text {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--cream);
+  }
+  .studio-upload-sub {
+    font-size: 12px;
+    color: var(--stone);
+    letter-spacing: 0.05em;
+    line-height: 1.6;
+  }
+  .studio-pinterest-btn {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(189,8,28,0.15);
+    border: 1px solid rgba(189,8,28,0.4);
+    color: #E8A0A7;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 14px 24px;
+    cursor: none;
+    transition: all 0.3s;
+    width: 100%;
+    justify-content: center;
+  }
+  .studio-pinterest-btn:hover {
+    background: rgba(189,8,28,0.25);
+    border-color: rgba(189,8,28,0.7);
+  }
+  .divider-text {
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin: 16px 0;
+    position: relative;
+  }
+  .divider-text::before, .divider-text::after {
+    content: '';
+    position: absolute;
+    top: 50%; width: 40%;
+    height: 1px;
+    background: rgba(184,147,90,0.15);
+  }
+  .divider-text::before { left: 0; }
+  .divider-text::after { right: 0; }
+  .studio-content { }
+  .studio-feature {
+    display: flex; gap: 16px; margin-bottom: 32px; align-items: flex-start;
+  }
+  .studio-feature-icon {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(184,147,90,0.3);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+    color: var(--gold);
+  }
+  .studio-feature-title {
+    font-size: 14px;
+    color: var(--cream);
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+  .studio-feature-text {
+    font-size: 12px;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .studio-cta {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(184,147,90,0.15);
+  }
+
+  /* CRAFT HERITAGE */
+  .heritage-section {
+    padding: 100px 32px;
+    background: #0A0908;
+    position: relative;
+  }
+  .heritage-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .heritage-visual {
+    position: relative;
+  }
+  .heritage-main-img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: linear-gradient(135deg, #2A2218 0%, #1A1510 50%, #2A2218 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .heritage-main-img::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 40% 50%, rgba(184,147,90,0.15) 0%, transparent 65%);
+  }
+  .heritage-pattern {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0.6;
+  }
+  .heritage-accent {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    width: 40%;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #1A1510 0%, #2A2218 100%);
+    border: 1px solid rgba(184,147,90,0.3);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .heritage-stat {
+    text-align: center;
+  }
+  .heritage-stat-num {
+    font-family: var(--font-serif);
+    font-size: 52px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .heritage-stat-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--stone-light);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  /* PROCESS STEPS */
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 60px;
+    border: 1px solid rgba(184,147,90,0.15);
+  }
+  .process-step {
+    padding: 36px 28px;
+    border-right: 1px solid rgba(184,147,90,0.15);
+    position: relative;
+    transition: background 0.3s;
+  }
+  .process-step:last-child { border-right: none; }
+  .process-step:hover { background: rgba(184,147,90,0.04); }
+  .process-step-num {
+    font-family: var(--font-serif);
+    font-size: 48px;
+    font-weight: 300;
+    color: rgba(184,147,90,0.2);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  .process-step-title {
+    font-size: 14px;
+    color: var(--cream);
+    margin-bottom: 12px;
+    letter-spacing: 0.05em;
+  }
+  .process-step-text {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--stone);
+  }
+  .process-section {
+    padding: 100px 32px;
+    background: var(--charcoal);
+    text-align: center;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-section {
+    padding: 100px 32px;
+    background: linear-gradient(180deg, #0A0908 0%, var(--charcoal) 100%);
+  }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .testimonial-card {
+    background: rgba(184,147,90,0.04);
+    border: 1px solid rgba(184,147,90,0.12);
+    padding: 36px 28px;
+    position: relative;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .testimonial-card:hover {
+    border-color: rgba(184,147,90,0.3);
+    background: rgba(184,147,90,0.08);
+  }
+  .testimonial-quote {
+    font-family: var(--font-serif);
+    font-size: 52px;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 0.5;
+    margin-bottom: 20px;
+  }
+  .testimonial-text {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--cream);
+    margin-bottom: 24px;
+  }
+  .testimonial-author {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .testimonial-role {
+    font-size: 10px;
+    color: var(--stone);
+    margin-top: 4px;
+    letter-spacing: 0.1em;
+  }
+  .testimonial-stars {
+    position: absolute;
+    top: 28px; right: 28px;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  /* B2B SECTION */
+  .b2b-section {
+    padding: 100px 32px;
+    background: var(--charcoal);
+    position: relative;
+    overflow: hidden;
+  }
+  .b2b-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .b2b-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .b2b-tiers {
+    display: flex; flex-direction: column; gap: 16px;
+    margin-top: 48px;
+  }
+  .b2b-tier {
+    display: flex; align-items: center; gap: 20px;
+    padding: 20px 24px;
+    border: 1px solid rgba(184,147,90,0.15);
+    background: rgba(184,147,90,0.02);
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .b2b-tier:hover {
+    border-color: var(--gold);
+    background: rgba(184,147,90,0.07);
+  }
+  .b2b-tier.featured {
+    border-color: var(--gold);
+    background: rgba(184,147,90,0.08);
+  }
+  .tier-badge {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    background: var(--gold);
+    color: var(--charcoal);
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  .tier-badge.silver { background: rgba(184,147,90,0.2); color: var(--gold-light); }
+  .tier-badge.platinum { background: linear-gradient(135deg, #C9A96E, #E8D5A8); color: var(--charcoal); }
+  .tier-info { flex: 1; }
+  .tier-name {
+    font-size: 14px;
+    color: var(--cream);
+    margin-bottom: 4px;
+    letter-spacing: 0.05em;
+  }
+  .tier-desc {
+    font-size: 11px;
+    color: var(--stone);
+    letter-spacing: 0.05em;
+  }
+  .tier-discount {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    color: var(--gold);
+    font-weight: 300;
+  }
+  .b2b-cta { }
+  .b2b-benefits {
+    margin: 36px 0;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .benefit-item {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 13px;
+    color: var(--stone-light);
+  }
+  .benefit-item::before {
+    content: '';
+    width: 20px; height: 1px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* NEWSLETTER */
+  .newsletter-section {
+    padding: 100px 32px;
+    background: linear-gradient(135deg, #1A1510 0%, #0E0C09 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .newsletter-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(184,147,90,0.08);
+  }
+  .newsletter-section::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 750px; height: 750px;
+    border-radius: 50%;
+    border: 1px solid rgba(184,147,90,0.04);
+  }
+  .newsletter-inner { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
+  .newsletter-title {
+    font-family: var(--font-serif);
+    font-size: clamp(36px,5vw,60px);
+    font-weight: 300;
+    color: var(--cream);
+    margin: 20px 0 12px;
+    line-height: 1.1;
+  }
+  .newsletter-sub {
+    font-size: 13px;
+    color: var(--stone);
+    line-height: 1.7;
+    margin-bottom: 40px;
+    letter-spacing: 0.05em;
+  }
+  .newsletter-form {
+    display: flex; gap: 0;
+    border: 1px solid rgba(184,147,90,0.3);
+  }
+  .newsletter-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 16px 20px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--cream);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+  .newsletter-input::placeholder { color: var(--stone); }
+  .newsletter-submit {
+    background: var(--gold);
+    border: none;
+    color: var(--charcoal);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 16px 28px;
+    cursor: none;
+    font-weight: 400;
+    transition: background 0.3s;
+    white-space: nowrap;
+  }
+  .newsletter-submit:hover { background: var(--gold-light); }
+
+  /* FOOTER */
+  footer {
+    background: #070605;
+    padding: 80px 32px 40px;
+    border-top: 1px solid rgba(184,147,90,0.1);
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-logo {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    color: var(--cream);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+    text-decoration: none;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-tagline {
+    font-size: 12px;
+    color: var(--stone);
+    line-height: 1.7;
+    letter-spacing: 0.05em;
+    margin-bottom: 28px;
+    max-width: 220px;
+  }
+  .footer-social {
+    display: flex; gap: 12px;
+  }
+  .social-link {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(184,147,90,0.2);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--stone);
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: none;
+  }
+  .social-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(184,147,90,0.08);
+  }
+  .footer-col-title {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .footer-links {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .footer-links a {
+    font-size: 13px;
+    color: var(--stone);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.3s;
+    cursor: none;
+  }
+  .footer-links a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(184,147,90,0.08);
+    padding-top: 32px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-copy {
+    font-size: 11px;
+    color: var(--stone);
+    letter-spacing: 0.1em;
+  }
+  .footer-legal {
+    display: flex; gap: 24px;
+  }
+  .footer-legal a {
+    font-size: 11px;
+    color: var(--stone);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    transition: color 0.3s;
+  }
+  .footer-legal a:hover { color: var(--gold); }
+
+  /* WHATSAPP FLOAT */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 32px; right: 32px;
+    z-index: 999;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+  }
+  .whatsapp-btn {
+    width: 56px; height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: waPulse 3s ease-in-out infinite;
+  }
+  @keyframes waPulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 4px 40px rgba(37,211,102,0.6); }
+  }
+  .whatsapp-btn:hover { transform: scale(1.1); }
+  .whatsapp-tooltip {
+    background: rgba(28,26,23,0.95);
+    border: 1px solid rgba(184,147,90,0.2);
+    padding: 10px 16px;
+    font-size: 12px;
+    color: var(--cream);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    backdrop-filter: blur(10px);
+  }
+
+  /* MOBILE MENU */
+  .mobile-menu {
+    position: fixed; inset: 0;
+    background: rgba(7,6,5,0.98);
+    z-index: 2000;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    gap: 32px;
+    transform: translateX(100%);
+    transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+    backdrop-filter: blur(20px);
+  }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu-close {
+    position: absolute; top: 24px; right: 24px;
+    background: none; border: none;
+    color: var(--cream); font-size: 24px;
+    cursor: none;
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mobile-nav-link {
+    font-family: var(--font-serif);
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-align: center;
+    transition: color 0.3s;
+    cursor: none;
+  }
+  .mobile-nav-link:hover { color: var(--gold); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* RESPONSIVE — TABLET */
+  @media (max-width: 1024px) {
+    .collections-grid { grid-template-columns: 1fr 1fr; }
+    .product-card.large { grid-row: auto; }
+    .ar-inner, .config-grid, .studio-grid, .heritage-inner, .b2b-inner {
+      grid-template-columns: 1fr; gap: 48px;
+    }
+    .ar-visual { display: flex; justify-content: center; }
+    .ar-phone-frame { max-width: 260px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    .process-step:nth-child(2) { border-right: none; }
+    .process-step:nth-child(3) { border-top: 1px solid rgba(184,147,90,0.15); }
+    .testimonials-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ─── MOBILE ─── */
+  @media (max-width: 768px) {
+
+    /* Global */
+    :root { --nav-h: 56px; }
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none !important; }
+    /* Restore pointer cursor on all interactive elements for touch */
+    a, button, [onclick], .shape-option, .finish-swatch,
+    .size-preset, .studio-upload-area, .product-card,
+    .whatsapp-btn, .social-link, .b2b-tier, .studio-pinterest-btn {
+      cursor: pointer !important;
+    }
+    /* Remove tap highlight on mobile */
+    a, button { -webkit-tap-highlight-color: rgba(184,147,90,0.15); }
+    /* Ensure minimum tap targets */
+    .nav-icon { min-width: 44px; min-height: 44px; }
+    .hamburger { min-width: 44px; min-height: 44px; justify-content: center; }
+
+    /* Reduce reveal animation distance on mobile — feels snappier */
+    .reveal {
+      transform: translateY(16px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16,1,0.3,1);
+    }
+    /* Remove stagger delays on mobile — they feel laggy */
+    .reveal-delay-1, .reveal-delay-2, .reveal-delay-3, .reveal-delay-4 {
+      transition-delay: 0s;
+    }
+
+    /* NAV */
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    /* Hide search/wishlist on mobile to save space, keep cart */
+    .nav-icon:not([aria-label="Cart"]) { display: none; }
+    .nav-logo { font-size: 18px; letter-spacing: 0.25em; }
+
+    /* Mobile menu links — use system cursor */
+    .mobile-menu-close, .mobile-nav-link { cursor: auto; }
+
+    /* HERO — stack vertically, mirror behind text */
+    .hero {
+      height: 100svh;
+      min-height: 600px;
+      align-items: flex-end;
+    }
+    .hero-mirror-container {
+      /* Center the mirror, push it up, make it a background element */
+      width: 65vw;
+      max-width: 260px;
+      right: 50%;
+      transform: translate(50%, -48%) !important; /* override parallax JS */
+      top: 42%;
+      opacity: 0.35; /* dim it so text reads clearly over it */
+    }
+    /* Disable parallax on mobile — causes jank */
+    .hero-mirror-container.no-parallax { transform: translate(50%, -48%) !important; }
+
+    .hero-content {
+      position: relative; z-index: 3;
+      padding: 0 24px 60px;
+      max-width: 100%;
+      width: 100%;
+      text-align: left;
+    }
+    .hero-h1 { font-size: clamp(44px, 11vw, 64px); line-height: 0.92; }
+    .hero-eyebrow { font-size: 9px; margin-bottom: 16px; }
+    .hero-sub { font-size: 12px; margin-bottom: 32px; max-width: 100%; }
+    .hero-actions { flex-direction: column; gap: 12px; }
+    .btn-primary, .btn-secondary {
+      width: 100%; justify-content: center;
+      padding: 16px 24px; font-size: 11px;
+    }
+    .hero-scroll { display: none; } /* too cramped on mobile */
+
+    /* MARQUEE — slightly larger text, comfortable tap */
+    .marquee-item span { font-size: 9px; }
+    .marquee-item { padding: 0 24px; gap: 24px; }
+
+    /* COLLECTIONS */
+    .collections-section { padding: 64px 16px; }
+    .collections-header {
+      flex-direction: column; align-items: flex-start; gap: 16px;
+      margin-bottom: 32px;
+    }
+    .collections-header .btn-secondary { width: 100%; justify-content: center; }
+    /* Single column on small phones, 2-col on larger phones */
+    .collections-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .mirror-placeholder.large { min-height: 0; aspect-ratio: 2/3; }
+    .mirror-placeholder.small { aspect-ratio: 2/3; }
+    .product-info-static { padding: 12px; }
+    .product-name { font-size: 14px; }
+    .product-price { font-size: 11px; }
+    .product-badge { font-size: 8px; padding: 4px 8px; top: 10px; left: 10px; }
+    /* Always show info on mobile — no hover */
+    .product-info-static { transform: none !important; }
+    /* Hide hover overlay on mobile — show static info always */
+    .product-overlay { display: none; }
+    .mirror-svg { max-width: 120px; }
+
+    /* AR SECTION */
+    .ar-section { padding: 64px 20px; }
+    .ar-inner {
+      grid-template-columns: 1fr;
+      gap: 48px;
+      padding: 0;
+    }
+    /* Show phone mockup first, content below */
+    .ar-visual { order: 1; }
+    .ar-content { order: 2; }
+    .ar-phone-frame { max-width: 220px; margin: 0 auto; }
+    .ar-steps { margin-top: 32px; gap: 20px; }
+    .ar-step-num { width: 30px; height: 30px; font-size: 13px; }
+    .ar-step-title { font-size: 13px; }
+    .ar-step-text { font-size: 12px; }
+    .ar-inner > .ar-content > div:last-child { margin-top: 24px; }
+    .ar-inner > .ar-content > div:last-child .btn-primary {
+      width: 100%; justify-content: center;
+    }
+
+    /* CONFIGURATOR */
+    .configurator-section { padding: 64px 20px; }
+    .configurator-section > div:first-child { text-align: left; }
+    .config-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-top: 40px;
+    }
+    .config-preview {
+      min-height: 280px;
+      order: 1;
+    }
+    .config-controls { order: 2; }
+    .config-mirror-display svg { width: 140px !important; }
+    .config-price-display .price-amount { font-size: 22px; }
+    .shape-options { gap: 8px; }
+    .shape-option { width: 54px; padding: 8px 6px; }
+    .shape-option svg { width: 28px; height: 28px; }
+    .shape-option span { font-size: 8px; }
+    .finish-options { gap: 10px; }
+    .finish-swatch { width: 38px; height: 38px; }
+    .size-presets { gap: 6px; }
+    .size-preset { font-size: 9px; padding: 8px 10px; }
+    .size-value { font-size: 20px; }
+    /* Configurator CTA buttons full width */
+    .config-controls > div:last-child .btn-primary,
+    .config-controls > div:last-child .btn-secondary {
+      width: 100%; justify-content: center; font-size: 11px;
+    }
+
+    /* CUSTOM STUDIO */
+    .studio-section { padding: 64px 20px; }
+    .studio-inner { padding: 0; }
+    .studio-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      margin-top: 40px;
+    }
+    .studio-upload-area { padding: 32px 20px; min-height: 220px; }
+    .studio-upload-text { font-size: 17px; }
+    .studio-upload-sub { font-size: 11px; }
+    .studio-upload-area .btn-primary {
+      font-size: 10px; padding: 12px 24px;
+    }
+    .studio-pinterest-btn { font-size: 10px; padding: 13px 20px; }
+    .studio-feature { gap: 12px; margin-bottom: 24px; }
+    .studio-feature-icon { width: 36px; height: 36px; font-size: 14px; flex-shrink: 0; }
+    .studio-feature-title { font-size: 13px; }
+    .studio-feature-text { font-size: 11px; }
+    .studio-cta .btn-primary { width: 100%; justify-content: center; }
+
+    /* PROCESS */
+    .process-section { padding: 64px 20px; text-align: left; }
+    .process-grid {
+      grid-template-columns: 1fr;
+      margin-top: 40px;
+    }
+    .process-step {
+      border-right: none;
+      border-bottom: 1px solid rgba(184,147,90,0.15);
+      padding: 28px 20px;
+    }
+    .process-step:last-child { border-bottom: none; }
+    .process-step-num { font-size: 36px; margin-bottom: 12px; }
+    .process-step-title { font-size: 14px; }
+
+    /* TESTIMONIALS */
+    .testimonials-section { padding: 64px 20px; }
+    .testimonials-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .testimonial-card { padding: 28px 20px; }
+    .testimonial-text { font-size: 15px; }
+
+    /* HERITAGE */
+    .heritage-section { padding: 64px 20px; }
+    .heritage-inner {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 0;
+    }
+    .heritage-main-img { aspect-ratio: 4/3; }
+    .heritage-accent {
+      bottom: -16px; right: -12px;
+      width: 120px;
+      padding: 16px;
+    }
+    .heritage-stat-num { font-size: 36px; }
+    .heritage-stat-label { font-size: 9px; }
+
+    /* B2B */
+    .b2b-section { padding: 64px 20px; }
+    .b2b-inner {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 0;
+    }
+    .b2b-tiers { margin-top: 28px; gap: 12px; }
+    .b2b-tier { padding: 16px; gap: 12px; }
+    .tier-name { font-size: 13px; }
+    .tier-desc { font-size: 10px; }
+    .tier-discount { font-size: 22px; }
+    .tier-badge { font-size: 8px; padding: 3px 10px; white-space: nowrap; }
+    .b2b-benefits { margin: 24px 0; gap: 12px; }
+    .benefit-item { font-size: 12px; }
+    .b2b-cta .btn-primary { width: 100%; justify-content: center; }
+
+    /* NEWSLETTER */
+    .newsletter-section { padding: 64px 20px; }
+    .newsletter-title { font-size: clamp(30px, 8vw, 44px); margin: 16px 0 10px; }
+    .newsletter-sub { font-size: 12px; margin-bottom: 28px; }
+    .newsletter-form { flex-direction: column; border: none; gap: 0; }
+    .newsletter-input {
+      border: 1px solid rgba(184,147,90,0.3);
+      padding: 15px 16px; font-size: 14px;
+    }
+    .newsletter-submit {
+      padding: 15px 24px;
+      border: 1px solid var(--gold);
+      margin-top: -1px;
+      font-size: 11px;
+    }
+    /* Circle decorations too large on mobile */
+    .newsletter-section::before { width: 300px; height: 300px; }
+    .newsletter-section::after { width: 450px; height: 450px; }
+
+    /* FOOTER */
+    footer { padding: 52px 20px 28px; }
+    .footer-top { grid-template-columns: 1fr; gap: 28px; }
+    .footer-logo { font-size: 22px; }
+    .footer-tagline { max-width: 100%; font-size: 12px; margin-bottom: 20px; }
+    .footer-bottom {
+      flex-direction: column; align-items: flex-start; gap: 12px;
+    }
+    .footer-legal { flex-wrap: wrap; gap: 12px; }
+    .footer-copy, .footer-legal a { font-size: 10px; }
+
+    /* WHATSAPP */
+    .whatsapp-float { bottom: 20px; right: 16px; }
+    .whatsapp-tooltip { display: none; } /* hide tooltip on mobile — saves space */
+    .whatsapp-btn { cursor: auto; width: 52px; height: 52px; }
+
+    /* Section labels centered on mobile for visual balance */
+    .section-label { font-size: 8px; }
+
+    /* Global section title size on mobile */
+    .section-title { font-size: clamp(32px, 8vw, 48px); }
+  }
+
+  /* Very small phones */
+  @media (max-width: 390px) {
+    .collections-grid { grid-template-columns: 1fr; }
+    .hero-h1 { font-size: 40px; }
+    .shape-options { gap: 6px; }
+    .shape-option { width: 48px; }
+    .b2b-tier { flex-wrap: wrap; }
+  }
+
+  /* Utility */
+  .text-center { text-align: center; }
+  .max-w-content { max-width: 1200px; margin: 0 auto; }
+  .gold { color: var(--gold); }
+  .pt-label { padding-top: 8px; }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" id="menuClose" aria-label="Close menu">✕</button>
+  <a href="#collections" class="mobile-nav-link" onclick="closeMobileMenu()">Collections</a>
+  <a href="#ar" class="mobile-nav-link" onclick="closeMobileMenu()">View in AR</a>
+  <a href="#configurator" class="mobile-nav-link" onclick="closeMobileMenu()">Customise</a>
+  <a href="#studio" class="mobile-nav-link" onclick="closeMobileMenu()">Design Studio</a>
+  <a href="#trade" class="mobile-nav-link" onclick="closeMobileMenu()">Trade</a>
+  <a href="#contact" class="mobile-nav-link" onclick="closeMobileMenu()">Contact</a>
+</div>
+
+<!-- Navigation -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">LIPP<span>A</span>N</a>
+  <ul class="nav-links">
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#ar">View in AR</a></li>
+    <li><a href="#configurator">Customise</a></li>
+    <li><a href="#studio">Design Studio</a></li>
+    <li><a href="#trade">Trade</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon" aria-label="Search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    </button>
+    <button class="nav-icon" aria-label="Wishlist">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
+    <button class="nav-icon" aria-label="Cart" style="position:relative;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span style="position:absolute;top:-6px;right:-6px;width:16px;height:16px;background:var(--gold);border-radius:50%;font-size:9px;display:flex;align-items:center;justify-content:center;color:var(--charcoal);font-weight:600;">0</span>
+    </button>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Decorative floating mirror -->
+  <div class="hero-mirror-container">
+    <div class="hero-mirror">
+      <div class="mirror-frame-hero">
+        <div class="mirror-shine"></div>
+        <div class="mirror-corner-ornament tl"></div>
+        <div class="mirror-corner-ornament tr"></div>
+        <div class="mirror-corner-ornament bl"></div>
+        <div class="mirror-corner-ornament br"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Handcrafted in Gujarat, India</div>
+    <h1 class="hero-h1">
+      The Art of<br>
+      <em>Seeing</em><br>
+      Yourself
+    </h1>
+    <p class="hero-sub">
+      Bespoke mirrors born from Gujarat's 700-year Lippan Kaam tradition. 
+      Designed for spaces that demand more than ordinary.
+    </p>
+    <div class="hero-actions">
+      <a href="#collections" class="btn-primary">
+        Explore Collection
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#ar" class="btn-secondary">
+        View in AR
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <!-- Repeated twice for infinite loop -->
+    <div class="marquee-item"><span>Handcrafted in Ahmedabad</span><div class="dot"></div></div>
+    <div class="marquee-item"><span>AR Visualisation</span><div class="dot"></div></div>
+    <div class="marquee-item"><span>Custom Sizes Available</span><div class="dot"></div></div>
+    <div class="marquee-item"><span>White Glove Delivery</span><div class="dot"></div></div>
+    <div class="marquee-item"><span>Designer Trade Programme</span><div class="dot"></div></div>
+    <div class="marquee-item"><span>Lippan Kaam Heritage</span><div class="dot"></div></div>
+    <div class="marquee-item"><span>15-Day Lead Time</span><div class="dot"></div></div>
+    <div class="marquee-item"><span>Handcrafted in Ahmedabad</span><div class="dot"></div></div>
+    <div class="marquee-item"><span>AR Visualisation</span><div class="dot"></div></div>
+    <div class="marquee-item"><span>Custom Sizes Available</span><div class="dot"></div></div>
+    <div class="marquee-item"><span>White Glove Delivery</span><div class="dot"></div></div>
+    <div class="marquee-item"><span>Designer Trade Programme</span><div class="dot"></div></div>
+    <div class="marquee-item"><span>Lippan Kaam Heritage</span><div class="dot"></div></div>
+    <div class="marquee-item"><span>15-Day Lead Time</span><div class="dot"></div></div>
+  </div>
+</div>
+
+<!-- COLLECTIONS -->
+<section class="collections-section" id="collections">
+  <div class="collections-header max-w-content reveal">
+    <div>
+      <div class="section-label">Our Collections</div>
+      <h2 class="section-title" style="margin-top:16px;">Curated for<br><em>every space</em></h2>
+    </div>
+    <a href="#" class="btn-secondary" style="align-self:flex-end;">View All Mirrors</a>
+  </div>
+
+  <div class="collections-grid max-w-content">
+    <!-- Large card -->
+    <div class="product-card large reveal">
+      <div class="product-badge">Bestseller</div>
+      <div class="mirror-placeholder large">
+        <svg class="mirror-svg" viewBox="0 0 120 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="60" cy="90" rx="50" ry="75" fill="none" stroke="#B8935A" stroke-width="1.5"/>
+          <ellipse cx="60" cy="90" rx="42" ry="67" fill="rgba(184,147,90,0.06)" stroke="#B8935A" stroke-width="0.8" stroke-dasharray="3 4"/>
+          <ellipse cx="60" cy="90" rx="34" ry="59" fill="rgba(255,255,255,0.04)" stroke="rgba(184,147,90,0.3)" stroke-width="0.5"/>
+          <!-- Frame ornament top -->
+          <path d="M60 15 L64 8 L60 2 L56 8 Z" fill="#B8935A" opacity="0.7"/>
+          <path d="M60 165 L64 172 L60 178 L56 172 Z" fill="#B8935A" opacity="0.7"/>
+          <!-- Shine effect -->
+          <ellipse cx="40" cy="60" rx="8" ry="18" fill="rgba(255,255,255,0.06)" transform="rotate(-20 40 60)"/>
+        </svg>
+      </div>
+      <div class="product-info-static">
+        <div class="product-name">Arch Classique</div>
+        <div class="product-price">From ₹18,000</div>
+      </div>
+      <div class="product-overlay">
+        <div class="product-name">Arch Classique</div>
+        <div class="product-price" style="margin-bottom:16px;">From ₹18,000 · Antique Brass Frame</div>
+        <div class="product-actions">
+          <button class="btn-card" onclick="openConfigurator()">Customise</button>
+          <button class="btn-card-outline">View in AR</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="product-card reveal reveal-delay-1">
+      <div class="mirror-placeholder small">
+        <svg class="mirror-svg" viewBox="0 0 120 120" fill="none">
+          <rect x="10" y="10" width="100" height="100" rx="50" fill="none" stroke="#B8935A" stroke-width="1.5"/>
+          <rect x="18" y="18" width="84" height="84" rx="42" fill="rgba(255,255,255,0.04)" stroke="#B8935A" stroke-width="0.7" stroke-dasharray="4 5"/>
+          <circle cx="60" cy="60" r="28" fill="rgba(184,147,90,0.05)" stroke="rgba(184,147,90,0.3)" stroke-width="0.5"/>
+          <ellipse cx="44" cy="44" rx="7" ry="12" fill="rgba(255,255,255,0.06)" transform="rotate(-30 44 44)"/>
+        </svg>
+      </div>
+      <div class="product-info-static">
+        <div class="product-name">Orbit Round</div>
+        <div class="product-price">From ₹12,500</div>
+      </div>
+      <div class="product-overlay">
+        <div class="product-name">Orbit Round</div>
+        <div class="product-price" style="margin-bottom:16px;">From ₹12,500 · Matte Black</div>
+        <div class="product-actions">
+          <button class="btn-card" onclick="openConfigurator()">Customise</button>
+          <button class="btn-card-outline">View in AR</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="product-card reveal reveal-delay-2">
+      <div class="mirror-placeholder small">
+        <svg class="mirror-svg" viewBox="0 0 120 120" fill="none">
+          <path d="M10 30 Q10 10 30 10 L90 10 Q110 10 110 30 L110 90 Q110 110 90 110 L30 110 Q10 110 10 90 Z" fill="none" stroke="#B8935A" stroke-width="1.5"/>
+          <path d="M18 32 Q18 18 32 18 L88 18 Q102 18 102 32 L102 88 Q102 102 88 102 L32 102 Q18 102 18 88 Z" fill="rgba(255,255,255,0.03)" stroke="#B8935A" stroke-width="0.7" stroke-dasharray="4 5"/>
+          <!-- Corner ornaments -->
+          <path d="M18 26 L24 26 M18 26 L18 32" stroke="#B8935A" stroke-width="1" opacity="0.8"/>
+          <path d="M102 26 L96 26 M102 26 L102 32" stroke="#B8935A" stroke-width="1" opacity="0.8"/>
+          <path d="M18 94 L24 94 M18 94 L18 88" stroke="#B8935A" stroke-width="1" opacity="0.8"/>
+          <path d="M102 94 L96 94 M102 94 L102 88" stroke="#B8935A" stroke-width="1" opacity="0.8"/>
+          <rect x="30" y="30" width="60" height="60" rx="8" fill="rgba(184,147,90,0.04)" stroke="rgba(184,147,90,0.25)" stroke-width="0.5"/>
+          <ellipse cx="42" cy="42" rx="7" ry="12" fill="rgba(255,255,255,0.05)" transform="rotate(-20 42 42)"/>
+        </svg>
+      </div>
+      <div class="product-info-static">
+        <div class="product-name">Mahal Square</div>
+        <div class="product-price">From ₹22,000</div>
+      </div>
+      <div class="product-overlay">
+        <div class="product-name">Mahal Square</div>
+        <div class="product-price" style="margin-bottom:16px;">From ₹22,000 · Carved Teak</div>
+        <div class="product-actions">
+          <button class="btn-card" onclick="openConfigurator()">Customise</button>
+          <button class="btn-card-outline">View in AR</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="product-card reveal reveal-delay-2">
+      <div class="mirror-placeholder small">
+        <svg class="mirror-svg" viewBox="0 0 100 160" fill="none">
+          <path d="M50 8 L90 30 L90 130 L50 152 L10 130 L10 30 Z" fill="none" stroke="#B8935A" stroke-width="1.5"/>
+          <path d="M50 16 L82 35 L82 125 L50 144 L18 125 L18 35 Z" fill="rgba(255,255,255,0.03)" stroke="#B8935A" stroke-width="0.7" stroke-dasharray="3 4"/>
+          <ellipse cx="35" cy="60" rx="8" ry="16" fill="rgba(255,255,255,0.06)" transform="rotate(-15 35 60)"/>
+        </svg>
+      </div>
+      <div class="product-info-static">
+        <div class="product-name">Haveli Hexagon</div>
+        <div class="product-price">From ₹28,000</div>
+      </div>
+      <div class="product-overlay">
+        <div class="product-name">Haveli Hexagon</div>
+        <div class="product-price" style="margin-bottom:16px;">From ₹28,000 · Raw Brass</div>
+        <div class="product-actions">
+          <button class="btn-card" onclick="openConfigurator()">Customise</button>
+          <button class="btn-card-outline">View in AR</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AR SECTION -->
+<section class="ar-section" id="ar">
+  <div class="ar-inner">
+    <div class="ar-visual reveal">
+      <div class="ar-phone-frame">
+        <div class="ar-badge">No App Needed</div>
+        <div class="ar-phone-body">
+          <div class="ar-phone-notch"></div>
+          <div class="ar-phone-screen">
+            <div class="ar-room-bg"></div>
+            <div class="ar-room-floor"></div>
+            <div class="ar-scan-line"></div>
+
+            <!-- Mirror in AR -->
+            <svg class="ar-mirror-placed" viewBox="0 0 100 150" fill="none">
+              <ellipse cx="50" cy="75" rx="42" ry="63" fill="none" stroke="#C9A96E" stroke-width="2"/>
+              <ellipse cx="50" cy="75" rx="35" ry="56" fill="rgba(184,147,90,0.08)" stroke="#C9A96E" stroke-width="0.8"/>
+              <ellipse cx="50" cy="75" rx="28" ry="49" fill="rgba(255,255,255,0.06)"/>
+              <path d="M50 12 L54 5 L50 0 L46 5 Z" fill="#C9A96E" opacity="0.8"/>
+              <ellipse cx="34" cy="50" rx="6" ry="14" fill="rgba(255,255,255,0.1)" transform="rotate(-20 34 50)"/>
+            </svg>
+
+            <div class="ar-ui-elements">
+              <div class="ar-corner tl"></div>
+              <div class="ar-corner tr"></div>
+              <div class="ar-corner bl"></div>
+              <div class="ar-corner br"></div>
+            </div>
+
+            <div class="ar-bottom-bar">
+              <div class="ar-small-btn">Resize</div>
+              <div class="ar-btn-capture"></div>
+              <div class="ar-small-btn">Finish</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ar-content reveal reveal-delay-2">
+      <div class="section-label">Augmented Reality</div>
+      <h2 class="section-title" style="margin-top:16px;">See it in<br>your <em>space</em></h2>
+      <p style="font-size:13px;color:var(--stone);line-height:1.8;margin-top:20px;letter-spacing:0.05em;">
+        Experience our mirrors in your actual room before placing an order. 
+        Point your phone at any wall — no app download required. Works instantly 
+        on any modern smartphone.
+      </p>
+
+      <div class="ar-steps">
+        <div class="ar-step">
+          <div class="ar-step-num">01</div>
+          <div>
+            <div class="ar-step-title">Select any mirror</div>
+            <div class="ar-step-text">Browse our collection and tap "View in AR" on any product page. Your browser opens the AR experience instantly.</div>
+          </div>
+        </div>
+        <div class="ar-step">
+          <div class="ar-step-num">02</div>
+          <div>
+            <div class="ar-step-title">Point at your wall</div>
+            <div class="ar-step-text">Allow camera access and aim at the wall where you imagine the mirror. The surface is detected automatically.</div>
+          </div>
+        </div>
+        <div class="ar-step">
+          <div class="ar-step-num">03</div>
+          <div>
+            <div class="ar-step-title">Customise and order</div>
+            <div class="ar-step-text">Resize, reposition, and switch frame finishes in real-time. Capture a photo and share with your designer or family — then order directly.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:40px;">
+        <a href="#collections" class="btn-primary">Try AR Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIGURATOR -->
+<section class="configurator-section" id="configurator">
+  <div class="text-center max-w-content reveal" style="margin-bottom:0;">
+    <div class="section-label" style="justify-content:center;">Custom Builder</div>
+    <h2 class="section-title" style="margin-top:16px;">Build your<br><em>perfect mirror</em></h2>
+    <p style="font-size:13px;color:var(--stone);line-height:1.8;margin-top:16px;max-width:460px;margin-left:auto;margin-right:auto;letter-spacing:0.05em;">
+      Configure every dimension. Select your frame, finish, and glass. 
+      Watch the price update live as you design.
+    </p>
+  </div>
+
+  <div class="config-grid max-w-content">
+    <!-- Preview -->
+    <div class="config-preview reveal">
+      <div class="config-mirror-display" id="configMirrorDisplay">
+        <svg id="configMirrorSvg" viewBox="0 0 200 280" style="width:200px;transition:all 0.5s;" fill="none">
+          <!-- Arch shape (default) -->
+          <ellipse cx="100" cy="100" rx="85" ry="100" fill="none" stroke="#B8935A" stroke-width="2.5" id="frameOuter"/>
+          <rect x="15" y="100" width="170" height="170" fill="none" stroke="#B8935A" stroke-width="2.5" id="frameLower"/>
+          <ellipse cx="100" cy="100" rx="73" ry="88" fill="rgba(184,147,90,0.06)" stroke="#B8935A" stroke-width="1" stroke-dasharray="4 6" id="frameInner"/>
+          <path d="M100 12 L106 4 L100 0 L94 4 Z" fill="#B8935A" opacity="0.8" id="topOrnament"/>
+          <path d="M15 100 L15 270 L185 270 L185 100" fill="rgba(255,255,255,0.03)" stroke="#B8935A" stroke-width="1" stroke-dasharray="4 6" id="lowerInner"/>
+          <ellipse cx="66" cy="80" rx="10" ry="22" fill="rgba(255,255,255,0.07)" transform="rotate(-20 66 80)" id="shine"/>
+        </svg>
+      </div>
+      <div class="config-label">Live Preview</div>
+      <div class="config-price-display">
+        <div class="price-from">From</div>
+        <div class="price-amount" id="configPrice">₹18,000</div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="config-controls reveal reveal-delay-2">
+      <!-- Shape -->
+      <div class="config-step">
+        <div class="config-step-label">01 — Shape</div>
+        <div class="shape-options">
+          <div class="shape-option active" data-shape="arch" onclick="selectShape(this,'arch')">
+            <svg viewBox="0 0 40 60" fill="none"><ellipse cx="20" cy="16" rx="16" ry="16" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="16" width="32" height="38" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span>Arch</span>
+          </div>
+          <div class="shape-option" data-shape="oval" onclick="selectShape(this,'oval')">
+            <svg viewBox="0 0 40 60" fill="none"><ellipse cx="20" cy="30" rx="16" ry="26" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span>Oval</span>
+          </div>
+          <div class="shape-option" data-shape="round" onclick="selectShape(this,'round')">
+            <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span>Round</span>
+          </div>
+          <div class="shape-option" data-shape="rect" onclick="selectShape(this,'rect')">
+            <svg viewBox="0 0 40 60" fill="none"><rect x="4" y="4" width="32" height="52" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span>Rect</span>
+          </div>
+          <div class="shape-option" data-shape="hex" onclick="selectShape(this,'hex')">
+            <svg viewBox="0 0 40 60" fill="none"><path d="M20 4 L36 14 L36 46 L20 56 L4 46 L4 14 Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <span>Hex</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Frame Finish -->
+      <div class="config-step">
+        <div class="config-step-label">02 — Frame Finish</div>
+        <div class="finish-options">
+          <div class="finish-swatch active" style="background:linear-gradient(135deg,#C9A96E,#8B6914);" data-name="Antique Brass" onclick="selectFinish(this,2000)"></div>
+          <div class="finish-swatch" style="background:linear-gradient(135deg,#1A1A1A,#3D3D3D);" data-name="Matte Black" onclick="selectFinish(this,0)"></div>
+          <div class="finish-swatch" style="background:linear-gradient(135deg,#E8E8E0,#B8B8A8);" data-name="Brushed Silver" onclick="selectFinish(this,1000)"></div>
+          <div class="finish-swatch" style="background:linear-gradient(135deg,#8B4513,#5C2D0A);" data-name="Walnut Wood" onclick="selectFinish(this,3000)"></div>
+          <div class="finish-swatch" style="background:linear-gradient(135deg,#D4A017,#A07010);" data-name="Polished Gold" onclick="selectFinish(this,4000)"></div>
+          <div class="finish-swatch" style="background:linear-gradient(135deg,#C0906A,#8B5030);" data-name="Roseite Copper" onclick="selectFinish(this,3500)"></div>
+        </div>
+      </div>
+
+      <!-- Size -->
+      <div class="config-step">
+        <div class="config-step-label">03 — Size</div>
+        <div class="size-slider-wrap">
+          <div class="size-display">
+            <div class="size-value"><span id="sizeW">24</span> × <span id="sizeH">36</span></div>
+            <div class="size-unit">inches</div>
+          </div>
+          <input type="range" class="slider" id="sizeSlider" min="18" max="72" value="36" oninput="updateSize(this.value)">
+          <div class="size-presets">
+            <button class="size-preset" onclick="setPreset(this,'24×36')">Bathroom<br>24×36"</button>
+            <button class="size-preset active" onclick="setPreset(this,'30×48')">Living<br>30×48"</button>
+            <button class="size-preset" onclick="setPreset(this,'24×72')">Full Length<br>24×72"</button>
+            <button class="size-preset" onclick="setPreset(this,'custom')">Custom →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div style="margin-top:32px;display:flex;flex-direction:column;gap:12px;">
+        <button class="btn-primary" style="width:100%;justify-content:center;font-size:12px;" onclick="addToCart()">
+          Add to Cart — <span id="totalPrice">₹20,000</span>
+        </button>
+        <button class="btn-secondary" style="width:100%;justify-content:center;font-size:12px;">
+          Request Custom Quote via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOM DESIGN STUDIO -->
+<section class="studio-section" id="studio">
+  <div class="studio-inner">
+    <div class="reveal">
+      <div class="section-label">Design Studio</div>
+      <h2 class="section-title" style="margin-top:16px;">Dream it.<br><em>We'll craft it.</em></h2>
+    </div>
+
+    <div class="studio-grid">
+      <div class="reveal reveal-delay-1">
+        <div class="studio-upload-area" id="uploadArea" onclick="simulateUpload()">
+          <div class="studio-upload-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B8935A" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <div class="studio-upload-text">Upload your inspiration</div>
+          <div class="studio-upload-sub">
+            Drop a photo of a mirror you love, a room you're designing,<br>or any image that captures the look you want.
+          </div>
+          <div class="btn-primary" style="font-size:10px;">Choose File</div>
+        </div>
+
+        <div class="divider-text" style="margin:20px 0;">or connect</div>
+
+        <button class="studio-pinterest-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#E8A0A7"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+          Connect Pinterest Board
+        </button>
+
+        <div class="divider-text" style="margin:20px 0;">or describe</div>
+
+        <div style="border:1px solid rgba(184,147,90,0.2);background:rgba(184,147,90,0.03);">
+          <textarea placeholder="Describe your ideal mirror... e.g. 'An arched mirror with a raw brass frame, aged texture, about 4 feet tall for my entry hall'" style="width:100%;padding:20px;background:transparent;border:none;outline:none;color:var(--cream);font-family:var(--font-sans);font-size:13px;font-weight:300;line-height:1.7;resize:none;min-height:100px;letter-spacing:0.03em;cursor:text;"></textarea>
+          <div style="padding:12px 20px;border-top:1px solid rgba(184,147,90,0.1);display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:10px;color:var(--stone);letter-spacing:0.15em;">We respond within 24 hours via WhatsApp</span>
+            <button class="btn-primary" style="font-size:10px;padding:10px 20px;">Send →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-content reveal reveal-delay-2">
+        <div class="studio-feature">
+          <div class="studio-feature-icon">✦</div>
+          <div>
+            <div class="studio-feature-title">AI-Assisted Design Matching</div>
+            <div class="studio-feature-text">Our design team uses your uploaded images to extract colours, proportions, and style codes — then match or recreate the look in our craft tradition.</div>
+          </div>
+        </div>
+        <div class="studio-feature">
+          <div class="studio-feature-icon">◈</div>
+          <div>
+            <div class="studio-feature-title">Pinterest Board Sync</div>
+            <div class="studio-feature-text">Connect your Pinterest boards. We scan your saved pins for mirror and décor inspiration, then curate a selection and quote tailored to your aesthetic.</div>
+          </div>
+        </div>
+        <div class="studio-feature">
+          <div class="studio-feature-icon">◇</div>
+          <div>
+            <div class="studio-feature-title">24-Hour Mockup Delivery</div>
+            <div class="studio-feature-text">Within one business day, receive a digital mockup of your custom mirror design via WhatsApp — with dimensions, material spec, and a fixed-price quote.</div>
+          </div>
+        </div>
+        <div class="studio-feature">
+          <div class="studio-feature-icon">⊕</div>
+          <div>
+            <div class="studio-feature-title">Revisions Included</div>
+            <div class="studio-feature-text">Two rounds of design revisions are included with every custom inquiry — free of charge. We don't proceed to production until you love it.</div>
+          </div>
+        </div>
+
+        <div class="studio-cta">
+          <p style="font-size:12px;color:var(--stone);line-height:1.7;margin-bottom:24px;letter-spacing:0.05em;">
+            Every bespoke mirror begins with a conversation. Share what you're imagining — 
+            our master artisans in Ahmedabad will handle the rest.
+          </p>
+          <a href="#" class="btn-primary" style="display:inline-flex;">
+            Start a Design Conversation
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="max-w-content">
+    <div class="reveal">
+      <div class="section-label" style="justify-content:center;">How it works</div>
+      <h2 class="section-title" style="margin-top:16px;">From <em>concept</em><br>to your wall</h2>
+    </div>
+    <div class="process-grid reveal" style="margin-top:60px;">
+      <div class="process-step">
+        <div class="process-step-num">01</div>
+        <div class="process-step-title">Design & Configure</div>
+        <div class="process-step-text">Browse our collection, use the live configurator, or submit an inspiration image. Finalise your size, frame, and finish.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">02</div>
+        <div class="process-step-title">Confirm & Approve</div>
+        <div class="process-step-text">Receive a digital rendering via WhatsApp within 24 hours. Approve or refine — we begin production only when you're completely satisfied.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">03</div>
+        <div class="process-step-title">Master Crafted</div>
+        <div class="process-step-text">Ahmedabad artisans hand-finish your frame. You receive WhatsApp updates at key milestones — including a photo of your mirror before it leaves our workshop.</div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">04</div>
+        <div class="process-step-title">White-Glove Delivery</div>
+        <div class="process-step-text">Our two-person team delivers, unpacks, and places your mirror. Installation available. Full inspection at your doorstep — within Gujarat, always.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="max-w-content">
+    <div class="reveal">
+      <div class="section-label">Client Stories</div>
+      <h2 class="section-title" style="margin-top:16px;">What our clients <em>say</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">The AR feature was what made us confident. We placed the mirror in our living room virtually six times before committing. The actual piece is even more stunning in person.</div>
+        <div class="testimonial-author">Priya Mehta</div>
+        <div class="testimonial-role">Homeowner — Thaltej, Ahmedabad</div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">As an interior designer, I've worked with mirror vendors across India. Lippan is the only brand that treats lead time as a promise, not an estimate. Three projects later — not one delay.</div>
+        <div class="testimonial-author">Aakash Parekh</div>
+        <div class="testimonial-role">Principal Designer — Parekh Associates, Surat</div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="testimonial-stars">★★★★★</div>
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">We ordered 34 mirrors for our boutique hotel across three room types. Every single piece arrived in perfect condition. The lobby arch mirror is genuinely the most commented feature in guest reviews.</div>
+        <div class="testimonial-author">Ritu Bhatt</div>
+        <div class="testimonial-role">General Manager — The Saffron Manor, Vadodara</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HERITAGE -->
+<section class="heritage-section">
+  <div class="heritage-inner max-w-content">
+    <div class="heritage-visual reveal">
+      <div class="heritage-main-img">
+        <div class="heritage-pattern">
+          <!-- Lippan Kaam inspired SVG pattern -->
+          <svg viewBox="0 0 300 360" width="80%" fill="none" opacity="0.7">
+            <circle cx="150" cy="180" r="120" stroke="#B8935A" stroke-width="1" stroke-dasharray="6 8"/>
+            <circle cx="150" cy="180" r="80" stroke="#B8935A" stroke-width="0.8"/>
+            <circle cx="150" cy="180" r="40" stroke="#B8935A" stroke-width="1.2"/>
+            <!-- Geometric outer pattern -->
+            <path d="M150 60 L200 90 L220 150 L200 210 L150 240 L100 210 L80 150 L100 90 Z" stroke="#C9A96E" stroke-width="1" opacity="0.5"/>
+            <path d="M150 100 L185 120 L197 158 L183 197 L150 217 L117 197 L103 158 L115 120 Z" stroke="#D4AF7A" stroke-width="0.7" opacity="0.6"/>
+            <!-- Mirror circles - Lippan style -->
+            <circle cx="150" cy="60" r="10" fill="#B8935A" opacity="0.4"/>
+            <circle cx="220" cy="120" r="7" fill="#B8935A" opacity="0.35"/>
+            <circle cx="220" cy="240" r="7" fill="#B8935A" opacity="0.35"/>
+            <circle cx="150" cy="300" r="10" fill="#B8935A" opacity="0.4"/>
+            <circle cx="80" cy="240" r="7" fill="#B8935A" opacity="0.35"/>
+            <circle cx="80" cy="120" r="7" fill="#B8935A" opacity="0.35"/>
+            <!-- Inner mirrors -->
+            <circle cx="150" cy="180" r="16" fill="rgba(184,147,90,0.15)" stroke="#B8935A" stroke-width="1"/>
+            <ellipse cx="144" cy="174" rx="5" ry="8" fill="rgba(255,255,255,0.15)" transform="rotate(-30 144 174)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="heritage-accent">
+        <div class="heritage-stat">
+          <div class="heritage-stat-num">700</div>
+          <div class="heritage-stat-label">Years of Gujarat<br>mirror craft heritage</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="section-label">Our Heritage</div>
+      <h2 class="section-title" style="margin-top:16px;">Born from<br><em>Lippan Kaam</em></h2>
+      <p style="font-size:13px;color:var(--stone);line-height:1.8;margin-top:24px;letter-spacing:0.05em;">
+        Lippan Kaam — the ancient Kutchi art of mud and mirror work — has decorated the walls 
+        of Gujarat's homes, temples, and havelis for over seven centuries. We carry this tradition 
+        into the contemporary home.
+      </p>
+      <p style="font-size:13px;color:var(--stone);line-height:1.8;margin-top:16px;letter-spacing:0.05em;">
+        Every mirror that leaves our Ahmedabad workshop is made by artisans who have perfected 
+        their craft across generations. The frame techniques, the glass beveling, the finish 
+        processes — all are done by hand, never rushed.
+      </p>
+      <div style="display:flex;gap:40px;margin-top:40px;flex-wrap:wrap;">
+        <div>
+          <div style="font-family:var(--font-serif);font-size:40px;color:var(--gold);font-weight:300;line-height:1;">12+</div>
+          <div style="font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--stone);margin-top:6px;">Master<br>Artisans</div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-serif);font-size:40px;color:var(--gold);font-weight:300;line-height:1;">500+</div>
+          <div style="font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--stone);margin-top:6px;">Mirrors<br>Crafted</div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-serif);font-size:40px;color:var(--gold);font-weight:300;line-height:1;">15</div>
+          <div style="font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--stone);margin-top:6px;">Day Lead<br>Time</div>
+        </div>
+      </div>
+      <div style="margin-top:40px;">
+        <a href="#" class="btn-secondary">Visit Our Workshop →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- B2B TRADE -->
+<section class="b2b-section" id="trade">
+  <div class="b2b-inner max-w-content">
+    <div class="reveal">
+      <div class="section-label">Trade Programme</div>
+      <h2 class="section-title" style="margin-top:16px;">For designers<br>& <em>architects</em></h2>
+      <p style="font-size:13px;color:var(--stone);line-height:1.8;margin-top:20px;letter-spacing:0.05em;">
+        Join Gujarat's most respected designer trade programme. Access exclusive pricing, 
+        priority production queues, and a dedicated project support partner — from brief to delivery.
+      </p>
+      <div class="b2b-tiers">
+        <div class="b2b-tier">
+          <div class="tier-badge silver">Standard</div>
+          <div class="tier-info">
+            <div class="tier-name">Trade Member</div>
+            <div class="tier-desc">Up to ₹5L annual orders</div>
+          </div>
+          <div class="tier-discount">20% off</div>
+        </div>
+        <div class="b2b-tier featured">
+          <div class="tier-badge">Gold</div>
+          <div class="tier-info">
+            <div class="tier-name">Gold Partner</div>
+            <div class="tier-desc">₹5L–₹15L annual orders</div>
+          </div>
+          <div class="tier-discount">25% off</div>
+        </div>
+        <div class="b2b-tier">
+          <div class="tier-badge platinum">Platinum</div>
+          <div class="tier-info">
+            <div class="tier-name">Platinum Studio</div>
+            <div class="tier-desc">₹15L+ annual orders</div>
+          </div>
+          <div class="tier-discount">30% off</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="b2b-cta reveal reveal-delay-2">
+      <div class="section-label">Trade Benefits</div>
+      <div class="b2b-benefits">
+        <div class="benefit-item">Exclusive trade discount on every order</div>
+        <div class="benefit-item">Dedicated account manager & WhatsApp line</div>
+        <div class="benefit-item">Priority production queue — 10-day lead time</div>
+        <div class="benefit-item">Client-facing shareable lookbooks (no pricing)</div>
+        <div class="benefit-item">Spec sheets, CAD files & hi-res photography</div>
+        <div class="benefit-item">NET 30 payment terms (Gold & Platinum)</div>
+        <div class="benefit-item">AR presentation tools for client pitches</div>
+        <div class="benefit-item">Free samples — frame finishes & glass types</div>
+      </div>
+      <a href="#" class="btn-primary" style="display:inline-flex;">
+        Apply for Trade Access
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <p style="font-size:11px;color:var(--stone);margin-top:16px;letter-spacing:0.05em;">IIID member? Apply with your membership number for instant approval.</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section" id="contact">
+  <div class="newsletter-inner">
+    <div class="reveal">
+      <div class="section-label" style="justify-content:center;">Stay Connected</div>
+      <div class="newsletter-title">New collections.<br><em>First to know.</em></div>
+      <div class="newsletter-sub">
+        Join our circle and receive new collection previews, design inspiration 
+        from our Ahmedabad workshop, and exclusive early access to limited editions.
+      </div>
+      <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+        <input type="email" class="newsletter-input" placeholder="your@email.com" required>
+        <button type="submit" class="newsletter-submit">Subscribe</button>
+      </form>
+      <p style="font-size:10px;color:var(--stone);margin-top:16px;letter-spacing:0.1em;">No spam. Unsubscribe at any time. We respect your inbox.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <a href="#" class="footer-logo">LIPP<span>A</span>N</a>
+        <div class="footer-tagline">Master Mirror Makers, Gujarat. Handcrafting bespoke mirrors rooted in 700 years of Kutch tradition.</div>
+        <div class="footer-social">
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Pinterest">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Collections</div>
+        <ul class="footer-links">
+          <li><a href="#">Arch Series</a></li>
+          <li><a href="#">Oval & Round</a></li>
+          <li><a href="#">Full Length</a></li>
+          <li><a href="#">Bathroom Mirrors</a></li>
+          <li><a href="#">Decorative Frames</a></li>
+          <li><a href="#">LED Illuminated</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#">Custom Design Studio</a></li>
+          <li><a href="#">View in AR</a></li>
+          <li><a href="#">Trade Programme</a></li>
+          <li><a href="#">Commercial Projects</a></li>
+          <li><a href="#">White Glove Delivery</a></li>
+          <li><a href="#">Installation Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#">Our Heritage</a></li>
+          <li><a href="#">Workshop Tour</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+        <div style="margin-top:24px;">
+          <div class="footer-col-title">Workshop</div>
+          <div style="font-size:12px;color:var(--stone);line-height:1.7;letter-spacing:0.03em;">
+            Lippan Mirror Studio<br>
+            GIDC Estate, Vatva<br>
+            Ahmedabad, Gujarat 382445<br>
+            <a href="tel:+919876543210" style="color:var(--gold-light);text-decoration:none;">+91 98765 43210</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Lippan Mirror Studio. All rights reserved. Made in Ahmedabad, Gujarat.</div>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Shipping Policy</a>
+        <a href="#">Returns & Damage</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<div class="whatsapp-float">
+  <div class="whatsapp-tooltip">Chat with us on WhatsApp</div>
+  <div class="whatsapp-btn" onclick="openWhatsApp()" title="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+  </div>
+</div>
+
+<script>
+// Detect touch/mobile
+const isMobile = () => window.innerWidth <= 768 || ('ontouchstart' in window);
+
+// Cursor — desktop only
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+if (!isMobile()) {
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+  (function animateRing() {
+    ringX += (mouseX - ringX) * 0.15;
+    ringY += (mouseY - ringY) * 0.15;
+    cursorRing.style.left = ringX + 'px';
+    cursorRing.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  })();
+}
+
+// Nav scroll
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile menu
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const menuClose = document.getElementById('menuClose');
+hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+menuClose.addEventListener('click', closeMobileMenu);
+function closeMobileMenu() { mobileMenu.classList.remove('open'); }
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+// Configurator
+let basePrice = 18000;
+let finishPrice = 2000;
+let currentShape = 'arch';
+
+function selectShape(el, shape) {
+  document.querySelectorAll('.shape-option').forEach(o => o.classList.remove('active'));
+  el.classList.add('active');
+  currentShape = shape;
+  updateMirrorSvg(shape);
+  updatePrice();
+}
+
+function selectFinish(el, extra) {
+  document.querySelectorAll('.finish-swatch').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  finishPrice = extra;
+  updatePrice();
+}
+
+function updateMirrorSvg(shape) {
+  const svgs = {
+    arch: `<ellipse cx="100" cy="100" rx="85" ry="100" fill="none" stroke="#B8935A" stroke-width="2.5"/>
+           <rect x="15" y="100" width="170" height="170" fill="none" stroke="#B8935A" stroke-width="2.5"/>
+           <ellipse cx="100" cy="100" rx="73" ry="88" fill="rgba(184,147,90,0.06)" stroke="#B8935A" stroke-width="1" stroke-dasharray="4 6"/>
+           <path d="M100 2 L106 0 L112 5 L106 12 L100 14 L94 12 L88 5 L94 0 Z" fill="#B8935A" opacity="0.6"/>
+           <ellipse cx="66" cy="80" rx="10" ry="22" fill="rgba(255,255,255,0.07)" transform="rotate(-20 66 80)"/>`,
+    oval: `<ellipse cx="100" cy="140" rx="80" ry="130" fill="none" stroke="#B8935A" stroke-width="2.5"/>
+           <ellipse cx="100" cy="140" rx="68" ry="118" fill="rgba(184,147,90,0.06)" stroke="#B8935A" stroke-width="1" stroke-dasharray="4 6"/>
+           <ellipse cx="70" cy="100" rx="10" ry="22" fill="rgba(255,255,255,0.07)" transform="rotate(-20 70 100)"/>`,
+    round: `<circle cx="130" cy="130" r="110" fill="none" stroke="#B8935A" stroke-width="2.5"/>
+            <circle cx="130" cy="130" r="98" fill="rgba(184,147,90,0.06)" stroke="#B8935A" stroke-width="1" stroke-dasharray="4 6"/>
+            <ellipse cx="90" cy="90" rx="12" ry="26" fill="rgba(255,255,255,0.07)" transform="rotate(-20 90 90)"/>`,
+    rect: `<rect x="20" y="10" width="160" height="240" rx="4" fill="none" stroke="#B8935A" stroke-width="2.5"/>
+           <rect x="30" y="20" width="140" height="220" rx="2" fill="rgba(184,147,90,0.06)" stroke="#B8935A" stroke-width="1" stroke-dasharray="4 6"/>
+           <path d="M20 24 L32 24 M20 24 L20 36" stroke="#B8935A" stroke-width="1.5" opacity="0.8"/>
+           <path d="M180 24 L168 24 M180 24 L180 36" stroke="#B8935A" stroke-width="1.5" opacity="0.8"/>
+           <path d="M20 250 L32 250 M20 250 L20 238" stroke="#B8935A" stroke-width="1.5" opacity="0.8"/>
+           <path d="M180 250 L168 250 M180 250 L180 238" stroke="#B8935A" stroke-width="1.5" opacity="0.8"/>
+           <ellipse cx="66" cy="90" rx="10" ry="22" fill="rgba(255,255,255,0.07)" transform="rotate(-20 66 90)"/>`,
+    hex: `<path d="M100 15 L170 55 L170 195 L100 235 L30 195 L30 55 Z" fill="none" stroke="#B8935A" stroke-width="2.5"/>
+          <path d="M100 30 L158 65 L158 185 L100 220 L42 185 L42 65 Z" fill="rgba(184,147,90,0.06)" stroke="#B8935A" stroke-width="1" stroke-dasharray="4 6"/>
+          <ellipse cx="66" cy="100" rx="10" ry="20" fill="rgba(255,255,255,0.07)" transform="rotate(-20 66 100)"/>`
+  };
+  const vbs = { arch:'0 0 200 280', oval:'0 0 200 280', round:'0 0 260 260', rect:'0 0 200 260', hex:'0 0 200 250' };
+  const svg = document.getElementById('configMirrorSvg');
+  svg.setAttribute('viewBox', vbs[shape] || '0 0 200 280');
+  svg.innerHTML = svgs[shape] || svgs.arch;
+}
+
+function updateSize(val) {
+  const h = parseInt(val);
+  const w = Math.round(h * 0.66);
+  document.getElementById('sizeH').textContent = h;
+  document.getElementById('sizeW').textContent = w;
+  basePrice = 8000 + (h - 18) * 400;
+  updatePrice();
+}
+
+function setPreset(el, preset) {
+  document.querySelectorAll('.size-preset').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  if (preset === 'custom') { basePrice = 35000; updatePrice(); return; }
+  const [w, h] = preset.split('×').map(Number);
+  document.getElementById('sizeW').textContent = w;
+  document.getElementById('sizeH').textContent = h;
+  document.getElementById('sizeSlider').value = h;
+  basePrice = 8000 + (h - 18) * 400;
+  updatePrice();
+}
+
+function updatePrice() {
+  const total = basePrice + finishPrice;
+  const fmt = '₹' + total.toLocaleString('en-IN');
+  document.getElementById('configPrice').textContent = fmt;
+  document.getElementById('totalPrice').textContent = fmt;
+}
+
+function openConfigurator() {
+  document.getElementById('configurator').scrollIntoView({ behavior: 'smooth' });
+}
+
+function addToCart() {
+  const btn = event.target.closest('button');
+  const orig = btn.innerHTML;
+  btn.innerHTML = '✓ Added to Cart';
+  btn.style.background = 'var(--stone)';
+  setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 2000);
+}
+
+// Studio upload simulation
+function simulateUpload() {
+  const area = document.getElementById('uploadArea');
+  area.style.borderColor = 'var(--gold)';
+  area.style.background = 'rgba(184,147,90,0.08)';
+  setTimeout(() => {
+    area.querySelector('.studio-upload-text').textContent = '✓ Image received';
+    area.querySelector('.studio-upload-sub').textContent = 'Our design team will analyse your inspiration and respond within 24 hours via WhatsApp.';
+  }, 500);
+}
+
+// WhatsApp
+function openWhatsApp() {
+  window.open('https://wa.me/919876543210?text=Hi%20Lippan!%20I%27d%20like%20to%20discuss%20a%20custom%20mirror.', '_blank');
+}
+
+// Newsletter
+function handleSubscribe(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.newsletter-submit');
+  btn.textContent = '✓ Subscribed!';
+  btn.style.background = '#4CAF50';
+  setTimeout(() => { btn.textContent = 'Subscribe'; btn.style.background = ''; }, 3000);
+}
+
+// Parallax hero mirror — desktop only
+window.addEventListener('scroll', () => {
+  const mirror = document.querySelector('.hero-mirror-container');
+  if (!mirror) return;
+  if (isMobile()) {
+    // On mobile: keep fixed position, no parallax
+    mirror.style.transform = 'translate(50%, -48%)';
+    return;
+  }
+  const scrolled = window.scrollY;
+  mirror.style.transform = `translateY(calc(-52% + ${scrolled * 0.15}px))`;
+});
+
+// Init
+updatePrice();
+</script>
+</body>
+</html>
